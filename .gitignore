@@ -221,3 +221,42 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node.js and frontend tooling
+node_modules/
+.pnpm-store/
+frontend/dist/
+frontend/coverage/
+.vite/
+*.tsbuildinfo
+
+# Frontend test artifacts
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+
+# MediScript local application data
+/data/
+/storage/
+/uploads/
+/exports/
+/configs/templates/local/
+*.sqlite3-journal
+
+# Model artifacts and downloaded datasets
+/models/
+/model_cache/
+/checkpoints/
+/datasets/
+/outputs/
+/artifacts/
+*.pt
+*.pth
+*.onnx
+*.tflite
+
+# Local secrets
+.env
+.env.*
+!.env.example
