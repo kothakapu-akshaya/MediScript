@@ -5,8 +5,9 @@ medical prescriptions. It extracts prescription fields from a captured image
 and presents them as structured, editable records for human validation, reducing
 repetitive manual transcription at medical camps.
 
-> **Status:** Phase 00 (project foundation) only. The application is not yet
-> implemented. Setup and usage instructions will be added as later phases land.
+> **Status:** Phase 01 (technical feasibility) complete. The application is not
+> yet implemented. See [Technical feasibility](docs/technical-feasibility.md)
+> for measured OCR/HTR comparisons and the selected recognition stack.
 
 ## Problem
 
@@ -67,6 +68,24 @@ Technology choices remain provisional until technical feasibility is verified.
 Recognition is field-specific and template-driven. The project starts with a
 clearly labelled fictional development template; compatibility with a real camp
 template is not claimed until it has been tested.
+
+### Selected recognition stack
+
+Phase 01 measured CPU-only OCR/HTR options on synthetic lines and one
+public-domain historical sample:
+
+- **EasyOCR 1.7.2** is the default line recognizer (pure Python, CPU, Apache-2.0
+  code). It was the most robust option on the real cursive probe, at roughly
+  2 s per line and 0.9 GB peak memory.
+- **Tesseract 5** is the optional fast fallback for printed and digit-only
+  fields when the native package is installed (about 0.09 s per line, 137 MB).
+- **TrOCR** remains experimental and disabled by default; it was slower, less
+  accurate and prone to hallucinated text in the tested domains.
+
+Synthetic-font metrics are feasibility evidence only, not clinical accuracy.
+Low-confidence or conflicting outputs must be marked unknown and validated by a
+human. See [Technical feasibility](docs/technical-feasibility.md) for the full
+methodology, results and dataset-licensing assessment.
 
 ## Repository layout
 

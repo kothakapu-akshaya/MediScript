@@ -1,0 +1,227 @@
+{
+  "phase": "01-technical-feasibility",
+  "date": "2026-12-12",
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "cpu": "AMD Ryzen 5 3500U (4 cores / 8 threads)",
+    "ram_gib": 15,
+    "gpu": "none (CPU-only)",
+    "python": "3.13.5",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1",
+    "easyocr": "1.7.2",
+    "scikit_learn": "1.10.0",
+    "node": "26.15.0",
+    "tesseract_experiment": "tesseract.js 6.0.1 (Tesseract 5 WASM)"
+  },
+  "synthetic_fixtures": {
+    "fonts": [
+      "Kalam",
+      "Caveat"
+    ],
+    "images_per_font": 8,
+    "total": 16,
+    "note": "Font-rendered fictional prescription lines; execution and cost evidence only."
+  },
+  "text_recognition": {
+    "tesseract5_wasm": {
+      "kalam": {
+        "backend": "tesseract5-wasm",
+        "samples": 8,
+        "mean_cer": 0.0304,
+        "mean_wer": 0.1667,
+        "mean_seconds": 0.0889,
+        "total_seconds": 0.7114,
+        "peak_rss_mb": 137
+      },
+      "caveat": {
+        "backend": "tesseract5-wasm",
+        "samples": 8,
+        "mean_cer": 0.0156,
+        "mean_wer": 0.0417,
+        "mean_seconds": 0.0875,
+        "total_seconds": 0.7001,
+        "peak_rss_mb": 130.3
+      },
+      "combined_16": {
+        "cer": 0.023,
+        "wer": 0.1042,
+        "mean_seconds": 0.0882,
+        "peak_rss_mb": 137
+      }
+    },
+    "easyocr": {
+      "kalam": {
+        "backend": "easyocr",
+        "samples": 8,
+        "mean_cer": 0.082,
+        "mean_wer": 0.2083,
+        "mean_seconds": 1.9101,
+        "total_seconds": 15.2807,
+        "peak_rss_mb": 886.6
+      },
+      "caveat": {
+        "backend": "easyocr",
+        "samples": 8,
+        "mean_cer": 0.0,
+        "mean_wer": 0.0,
+        "mean_seconds": 2.7231,
+        "total_seconds": 21.7845,
+        "peak_rss_mb": 883.1
+      },
+      "combined_16": {
+        "cer": 0.041,
+        "wer": 0.1042,
+        "mean_seconds": 2.3166,
+        "peak_rss_mb": 886.6
+      }
+    },
+    "trocr_small_handwritten": {
+      "kalam": {
+        "backend": "trocr-small",
+        "samples": 8,
+        "mean_cer": 0.2053,
+        "mean_wer": 0.6667,
+        "mean_seconds": 0.833,
+        "total_seconds": 6.664,
+        "peak_rss_mb": 716.4
+      },
+      "caveat": {
+        "backend": "trocr-small",
+        "samples": 8,
+        "mean_cer": 0.2872,
+        "mean_wer": 0.625,
+        "mean_seconds": 1.5247,
+        "total_seconds": 12.1974,
+        "peak_rss_mb": 716.4
+      },
+      "combined_16": {
+        "cer": 0.2463,
+        "wer": 0.6459,
+        "mean_seconds": 1.1788,
+        "peak_rss_mb": 716.4
+      }
+    },
+    "trocr_base_handwritten": {
+      "kalam": {
+        "backend": "trocr-base",
+        "samples": 8,
+        "mean_cer": 0.3327,
+        "mean_wer": 0.9167,
+        "mean_seconds": 6.3537,
+        "total_seconds": 50.8295,
+        "peak_rss_mb": 1825.5
+      }
+    }
+  },
+  "historical_probe": {
+    "source": "Public-domain Gettysburg Address manuscript line (Wikimedia Commons, Blisscopy-1.jpg)",
+    "reference": "Four score and seven years ago our fathers",
+    "note": "Single out-of-domain 19th-century cursive line; not a benchmark.",
+    "results": {
+      "tesseract5_wasm": {
+        "backend": "tesseract5-wasm",
+        "samples": 1,
+        "mean_cer": 1,
+        "mean_wer": 1,
+        "mean_seconds": 0.1027,
+        "total_seconds": 0.1027,
+        "rows": [
+          {
+            "image": "line_01.png",
+            "reference": "Four score and seven years ago our fathers",
+            "hypothesis": "",
+            "cer": 1,
+            "wer": 1,
+            "seconds": 0.1027
+          }
+        ]
+      },
+      "easyocr": {
+        "backend": "easyocr",
+        "samples": 1,
+        "mean_cer": 0.5952,
+        "mean_wer": 0.875,
+        "mean_seconds": 2.5049,
+        "total_seconds": 2.5049,
+        "peak_rss_mb": 883.5,
+        "rows": [
+          {
+            "image": "line_01.png",
+            "reference": "Four score and seven years ago our fathers",
+            "hypothesis": "four pcoo ahOU Levexv 086 ouv fareus tees",
+            "cer": 0.5952,
+            "wer": 0.875,
+            "seconds": 2.5049
+          }
+        ]
+      },
+      "trocr_small_handwritten": {
+        "backend": "trocr-small",
+        "samples": 1,
+        "mean_cer": 1.0476,
+        "mean_wer": 1.375,
+        "mean_seconds": 1.1637,
+        "total_seconds": 1.1637,
+        "peak_rss_mb": 710.4,
+        "rows": [
+          {
+            "image": "line_01.png",
+            "reference": "Four score and seven years ago our fathers",
+            "hypothesis": "\" \" science work because you want you anything enough than",
+            "cer": 1.0476,
+            "wer": 1.375,
+            "seconds": 1.1637
+          }
+        ]
+      }
+    }
+  },
+  "custom_digits": {
+    "dataset": "sklearn.datasets.load_digits (UCI handwritten digits, 8x8)",
+    "train_samples": 1437,
+    "test_samples": 360,
+    "train_seconds": 1.4145,
+    "predict_seconds_total": 0.0023,
+    "predict_milliseconds_per_sample": 0.007,
+    "accuracy": 0.9833,
+    "macro_f1": 0.9832,
+    "model": "StandardScaler + MLPClassifier(hidden_layer_sizes=(64,), max_iter=400)",
+    "peak_rss_mb": 132.6
+  },
+  "custom_timing_marks": {
+    "dataset": "synthetic timing marks generated by scripts/feasibility/evaluate_marks.py",
+    "classes": [
+      "blank",
+      "circle",
+      "check",
+      "cross"
+    ],
+    "train_samples": 480,
+    "test_samples": 120,
+    "train_seconds": 0.1737,
+    "predict_seconds_total": 0.0605,
+    "predict_milliseconds_per_sample": 0.504,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "model": "HOG features + StandardScaler + SVC(rbf)",
+    "peak_rss_mb": 151.1,
+    "limitation": "Synthetic marks only; no real handwriting or real template coverage."
+  },
+  "fine_tuning_probe": {
+    "model": "microsoft/trocr-small-handwritten",
+    "parameters_m": 61.6,
+    "one_step_forward_backward_seconds": 1.913,
+    "peak_rss_mb": 1014.8,
+    "checkpoint_size_mb": 471,
+    "base_checkpoint_size_mb": 1300,
+    "note": "One CPU optimization step only; fine-tuning was not run to convergence because no licensed modern English training set was available."
+  },
+  "limitations": [
+    "Synthetic font fixtures are not real handwriting.",
+    "The historical probe is one out-of-domain sample.",
+    "Native Tesseract was not available (no sudo); tesseract.js WASM was used.",
+    "No real medical-camp images or modern annotated handwriting were used.",
+    "No clinical accuracy is claimed."
+  ]
+}
